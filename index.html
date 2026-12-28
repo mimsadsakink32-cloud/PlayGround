@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#071412" />
+  <title>MIMSAD: THE ULTIMATE POWER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="3D anime action game world"></canvas>
+    <div class="vignette"></div>
+    <div class="topbar">
+      <div class="brand-mark"><span class="brand-glyph">M</span><div><div class="brand-name">MIMSAD<span>™</span></div><div class="brand-sub">THE ULTIMATE POWER</div></div></div>
+      <div class="zone-pill"><span class="live-dot"></span><span>ZONE 01</span><i></i><b>JADE DISTRICT</b></div>
+      <div class="top-right"><div class="level-chip"><span>LVL</span><strong id="level">01</strong></div><button id="sound-btn" class="icon-btn" aria-label="Toggle sound">♪</button><button id="pause-btn" class="icon-btn" aria-label="Pause game">Ⅱ</button></div>
+    </div>
+    <section class="hero-panel panel">
+      <div class="panel-kicker"><span class="status-dot"></span> FIELD STATUS <span class="kicker-line"></span><span id="form-label">BASE FORM</span></div>
+      <div class="hero-id"><span class="portrait">M</span><div><h1>MIMSAD</h1><p>THE JADE ASCENDANT <span>◆</span></p></div><div class="rank">S<span>+</span></div></div>
+      <div class="meter-label"><span>VITALITY</span><strong id="health-value">100<span> / 100</span></strong></div><div class="meter health"><i id="health-bar"></i></div>
+      <div class="meter-label energy-label"><span>KI RESERVE</span><strong id="energy-value">100<span> / 100</span></strong></div><div class="meter energy"><i id="energy-bar"></i></div>
+      <div class="xp-row"><span>ASCENSION</span><div class="xp-meter"><i id="xp-bar"></i></div><b id="xp-value">0 / 100</b></div>
+    </section>
+    <section class="objective panel"><div class="obj-icon">✦</div><div><span class="panel-kicker">ACTIVE MISSION <b>01</b></span><strong>BREAK THE BINDING</strong><small>Clear the district of rogue shades</small></div><div class="objective-progress"><span id="kill-count">00</span><i>/</i>06</div></section>
+    <section class="combo" id="combo-display"><span id="combo-number">0</span><div><b>HIT CHAIN</b><small>KEEP IT GOING</small></div></section>
+    <section class="boss-bar" id="boss-panel"><div class="boss-heading"><span>ELITE SIGNATURE DETECTED</span><b>THE OBSIDIAN WARDEN</b><strong id="boss-percent">100%</strong></div><div class="boss-meter"><i id="boss-fill"></i></div></section>
+    <section class="power-panel panel"><div class="power-title"><div><span class="panel-kicker">AWAKENED ARTS</span><h2>ARSENAL <span>↗</span></h2></div><div class="power-sigil">✣</div></div><button class="power-row" data-move="pulse"><span class="power-icon green">✦</span><span class="power-copy"><b>JADE IMPACT</b><small>INFINITY PULSE</small></span><kbd>Q</kbd><span class="cost">10 KI</span></button><button class="power-row" data-move="beam"><span class="power-icon gold">ϟ</span><span class="power-copy"><b>DRAGON KAMEHAMEHA</b><small>FOCUSED KI WAVE</small></span><kbd>E</kbd><span class="cost">24 KI</span></button><button class="power-row" data-move="purple"><span class="power-icon violet">◈</span><span class="power-copy"><b>HOLLOW PURPLE</b><small>COLLAPSING VOID</small></span><kbd>R</kbd><span class="cost">38 KI</span></button><button class="power-row" data-move="punch"><span class="power-icon red">✹</span><span class="power-copy"><b>ONE PUNCH</b><small>ULTIMATE · INSTANT KO</small></span><kbd>F</kbd><span class="cost">50 KI</span></button>
+      <div class="forms-title"><span class="panel-kicker">EVOLUTIONS</span><span>SELECT FORM</span></div><div class="forms"><button id="form-gold" class="form-btn active"><i>⚡</i><span>ASCEND</span><kbd>1</kbd></button><button id="form-eye" class="form-btn"><i>◉</i><span>SIX EYES</span><kbd>2</kbd></button><button id="form-inferno" class="form-btn"><i>✧</i><span>AMATERASU</span><kbd>3</kbd></button></div>
+    </section>
+    <div class="center-message" id="center-message"></div>
+    <div class="crosshair"><i></i><i></i></div>
+    <footer class="bottom-hud"><div class="location"><span class="compass">N</span><div><b>JADE DISTRICT</b><small>SECTOR 01 · OUTER RING</small></div></div><div class="control-hint"><span>WASD</span> MOVE <i>·</i> <span>SPACE</span> DASH <i>·</i> <span>CLICK</span> LOCK TARGET</div><div class="enemy-counter"><i class="enemy-icon">◈</i><div><b id="enemy-count">03</b><small>HOSTILES</small></div></div></footer>
+    <div class="mobile-controls"><div class="stick-zone" id="stick-zone"><div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div></div><div class="mobile-actions"><button class="mobile-action dodge" data-action="dash"><span>↗</span><small>DASH</small></button><button class="mobile-action" data-action="pulse"><span>✦</span><small>IMPACT</small></button><button class="mobile-action" data-action="beam"><span>ϟ</span><small>BEAM</small></button><button class="mobile-action super" data-action="punch"><span>✹</span><small>ULTIMATE</small></button></div></div>
+    <div class="paused-overlay" id="paused-overlay"><div class="pause-card"><span>SIMULATION PAUSED</span><h2>TAKE A BREATH.</h2><button id="resume-btn">RESUME GAME <b>▶</b></button></div></div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
