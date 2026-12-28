@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#071b1c" />
+  <title>MIMSAD: THE ULTIMATE POWER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="3D action game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mimsad home"><span class="brand-mark">M</span><span>MIMSAD<small>THE ULTIMATE POWER</small></span></a>
+      <div class="chapter"><span class="chapter-dot"></span> SECTOR 07 <i> / </i> THE VERDANT FRONTIER</div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="hud">
+      <div class="hero-card">
+        <div class="portrait"><span class="portrait-hair"></span><span class="portrait-face"></span><b>M</b></div>
+        <div class="hero-info"><div class="hero-name">MIMSAD <span>LV. 07</span></div><div class="hero-sub">EMERALD SENTINEL</div>
+          <div class="meter-label"><span>VITALITY</span><strong id="hp-text">100 / 100</strong></div><div class="meter health"><i id="hp-fill"></i></div>
+          <div class="meter-label energy-label"><span>KI RESERVE</span><strong id="ki-text">100%</strong></div><div class="meter energy"><i id="ki-fill"></i></div>
+        </div>
+      </div>
+      <div class="mission-card"><div class="eyebrow">CURRENT OBJECTIVE <span>● LIVE</span></div><h2>BREAK THE<br><em>SHADOW SIEGE</em></h2><div class="objective-row"><span class="target-icon">⌖</span><span>Defeat the invaders</span><strong id="enemy-count">05</strong></div><div class="progress-track"><i id="mission-progress"></i></div><div class="mission-foot">FRONTIER OUTPOST <span>◈ 03:45</span></div></div>
+    </section>
+    <div class="boss-bar" id="boss-bar"><div class="boss-heading"><span>ELITE ENEMY</span><b>VOID REAVER <small>LV. 12</small></b><span id="boss-hp-label">100%</span></div><div class="boss-track"><i id="boss-fill"></i></div></div>
+    <div class="center-message" id="center-message"><span>AWAKENING</span><b>THE SIX EYES</b></div>
+    <div class="toast" id="toast"></div>
+    <div class="controls-hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>SPACE</kbd> STRIKE <span>·</span> <kbd>SHIFT</kbd> DASH</div>
+    <section class="ability-dock" aria-label="Powers">
+      <div class="dock-title"><span>EVOLVING ARSENAL</span><span id="power-state">AWAKEN YOUR POWER</span></div>
+      <div class="abilities">
+        <button class="ability" data-power="aura"><span class="ability-key">Q</span><span class="ability-glyph">✦</span><b>SUPER SAIYAN</b><small>AWAKENING</small><span class="cooldown"></span></button>
+        <button class="ability" data-power="eyes"><span class="ability-key">E</span><span class="ability-glyph eyes-glyph">◉</span><b>SIX EYES</b><small>FOCUS</small><span class="cooldown"></span></button>
+        <button class="ability" data-power="flame"><span class="ability-key">R</span><span class="ability-glyph flame-glyph">♨</span><b>BLACK FLAME</b><small>AMATERASU</small><span class="cooldown"></span></button>
+        <button class="ability" data-power="purple"><span class="ability-key">F</span><span class="ability-glyph purple-glyph">◈</span><b>HOLLOW PURPLE</b><small>RIFT BLAST</small><span class="cooldown"></span></button>
+        <button class="ability" data-power="beam"><span class="ability-key">C</span><span class="ability-glyph beam-glyph">➤</span><b>KI WAVE</b><small>KAMEHAMEHA</small><span class="cooldown"></span></button>
+        <button class="ability ultimate" data-power="ultimate"><span class="ability-key">X</span><span class="ability-glyph">拳</span><b>ONE PUNCH</b><small>ULTIMATE</small><span class="cooldown"></span></button>
+      </div>
+    </section>
+    <div class="combo" id="combo"><b id="combo-count">0</b><span>HIT<br>COMBO</span></div>
+    <div class="minimap"><div class="map-grid"></div><span class="map-player">▲</span><span class="map-enemy e1">●</span><span class="map-enemy e2">●</span><span class="map-enemy e3">●</span><div class="map-caption">VERDANT FRONTIER <b>N</b></div></div>
+    <div class="mobile-controls"><div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div></div><div class="mobile-actions"><button class="mobile-btn dash-btn" data-action="dash"><span>↯</span><small>DASH</small></button><button class="mobile-btn punch-btn" data-action="punch"><span>✊</span><small>STRIKE</small></button><button class="mobile-btn power-btn" data-action="beam"><span>➤</span><small>KI WAVE</small></button></div></div>
+    <div class="intro" id="intro"><div class="intro-noise"></div><div class="intro-content"><div class="intro-kicker"><span></span> ORIGINAL ANIME ACTION EXPERIENCE</div><div class="intro-title">MIMSAD<span>:</span><br><em>THE ULTIMATE<br>POWER</em></div><p>A new force rises over the Verdant Frontier.<br>Awaken. Adapt. Become unstoppable.</p><div class="intro-bottom"><button id="start-button" class="start-button"><span>ENTER THE FRONTIER</span><b>↗</b></button><div class="start-note">WASD / JOYSTICK <i>·</i> SPACE TO STRIKE</div></div></div><div class="intro-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sigil">M</div><div class="art-caption">EST. 20XX <span>◈</span> POWER LEVEL: ∞</div></div><div class="intro-footer"><span>© MIMSAD PROJECT</span><span>PRESS ENTER TO BEGIN</span><span>v1.0.7 — FRONTIER BUILD</span></div></div>
+    <div class="pause-screen" id="pause-screen"><div class="pause-box"><span class="eyebrow">TAKE A BREATH</span><h2>PAUSED</h2><p>The frontier can wait.</p><button id="resume-button" class="start-button"><span>BACK TO BATTLE</span><b>↗</b></button><small>PRESS ESC TO RESUME</small></div></div>
+    <div class="game-over" id="game-over"><div class="pause-box"><span class="eyebrow">THE FRONTIER FALLS</span><h2>DEFEATED</h2><p>Even the strongest can rise again.</p><button id="retry-button" class="start-button"><span>RISE AGAIN</span><b>↗</b></button></div></div>
+    <div class="victory" id="victory"><div class="victory-content"><span>SECTOR SECURED</span><h2>LEGENDARY.</h2><p>The shadows retreat. Your power evolves.</p><button id="continue-button" class="start-button"><span>KEEP EXPLORING</span><b>↗</b></button></div></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
