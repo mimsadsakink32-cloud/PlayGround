@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071211">
+  <meta name="description" content="MIMSAD: Legendary Warrior — a handcrafted arcade street-fighting adventure.">
+  <title>MIMSAD: LEGENDARY WARRIOR</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet" id="cabinet">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mimsad home"><span class="brand-mark">M</span><span>STREET<span class="brand-dim">LEGENDS</span></span></a>
+      <div class="edition"><i></i> ARCADE EDITION <span>01 / 03</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Sound on/off">♫ <span>SOUND</span></button>
+        <button class="icon-btn" id="pauseBtn" aria-label="Pause game" title="Pause (Esc)">Ⅱ <span>PAUSE</span></button>
+      </div>
+    </header>
+    <section class="game-shell" aria-label="Game screen">
+      <canvas id="game" width="960" height="540" aria-label="Mimsad fighting game"></canvas>
+      <div class="screen-vignette"></div>
+      <div class="hud" id="hud" aria-live="polite">
+        <div class="fighter-card hero-card">
+          <div class="portrait hero-portrait"><span>M</span></div>
+          <div class="bars"><div class="name-row"><b>MIMSAD</b><span id="heroState">RISING STAR</span></div><div class="bar health"><i id="heroHealth"></i></div><div class="bar energy"><i id="heroEnergy"></i></div></div>
+        </div>
+        <div class="round-info"><span id="stageLabel">STAGE 01</span><b id="timer">99</b><small id="waveLabel">DHAKA · OLD TOWN</small></div>
+        <div class="fighter-card enemy-card"><div class="bars"><div class="name-row"><span id="enemyState">STREET CREW</span><b id="enemyName">RAIDER</b></div><div class="bar health"><i id="enemyHealth"></i></div><div class="bar energy"><i class="enemy-energy"></i></div></div><div class="portrait enemy-portrait"><span>!</span></div></div>
+        <div class="score-label">SCORE <b id="score">000000</b></div>
+        <div class="combo-label" id="comboLabel">0 <small>HIT COMBO</small></div>
+      </div>
+      <div class="game-overlay" id="overlay">
+        <div class="overlay-grain"></div>
+        <div class="intro-copy"><div class="eyebrow"><span class="eyebrow-line"></span> A 2D ARCADE BRAWLER <span class="eyebrow-line"></span></div>
+          <h1>MIMSAD<span>LEGENDARY<br>WARRIOR</span></h1>
+          <p>One city. Three chapters. One warrior who won't back down.</p>
+          <button class="start-button" id="startBtn"><span>ENTER THE FIGHT</span><b>↗</b></button>
+          <div class="start-hint">PRESS <kbd>ENTER</kbd> OR TAP TO BEGIN</div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-halo"></div><div class="art-sparks"></div><div class="art-warrior"><div class="art-hair"></div><div class="art-head"></div><div class="art-body"><span>MIMSAD</span></div><div class="art-arm"></div><div class="art-leg"></div><div class="art-cape"></div></div></div>
+        <div class="overlay-bottom"><span>© 2025 MIMSAD STUDIOS</span><span>BUILT FOR THE STREETS <b>✦</b></span></div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="mobile-controls" id="mobileControls" aria-label="Touch controls">
+        <div class="stick-zone"><div class="stick-base"><div class="stick-knob" id="stickKnob"></div></div><span class="stick-caption">MOVE</span></div>
+        <div class="touch-actions"><button class="touch-btn block-btn" data-action="block"><span>◈</span><small>GUARD</small></button><button class="touch-btn jump-btn" data-action="jump"><span>↑</span><small>JUMP</small></button><button class="touch-btn kick-btn" data-action="kick"><span>◢</span><small>KICK</small></button><button class="touch-btn punch-btn" data-action="punch"><span>✦</span><small>HIT</small></button><button class="touch-btn special-btn" data-action="special"><span>⚡</span><small>POWER</small></button></div>
+      </div>
+    </section>
+    <footer class="below-bar"><div class="controls-hint"><span class="key-group"><kbd>A</kbd><kbd>D</kbd><small>MOVE</small></span><span class="key-group"><kbd>W</kbd><small>JUMP</small></span><span class="key-group"><kbd>J</kbd><kbd>K</kbd><small>ATTACK</small></span><span class="key-group"><kbd>L</kbd><small>GUARD</small></span><span class="key-group"><kbd>U</kbd><small>SPECIAL</small></span></div><div class="volume-control"><span>VOL</span><input id="volume" type="range" min="0" max="100" value="42" aria-label="Volume"><b id="volumeValue">42</b></div></footer>
+    <section class="below-content">
+      <div class="chapter-copy"><span class="section-tag">THE LEGEND BEGINS</span><h2>TAKE BACK<br><em>YOUR STREETS.</em></h2><p>From the rain-lit alleys of Old Dhaka to the steel heart of the city, fight your way through a crew of ruthless challengers. Earn your power. Protect your home.</p><div class="mission"><span class="mission-dot"></span><span>MISSION 01</span><b>BREAK THE BLOCKADE</b></div></div>
+      <div class="ability-panel"><div class="panel-head"><span>WARRIOR'S DISCIPLINE</span><b>5 POWERS</b></div><div class="ability-grid"><div class="ability"><i class="ability-icon sun">✹</i><div><b>SOLAR RISE</b><small>AWAKEN YOUR AURA</small></div><kbd>U</kbd></div><div class="ability"><i class="ability-icon eye">◉</i><div><b>FOCUS SIGHT</b><small>READ THE NEXT MOVE</small></div><kbd>U</kbd></div><div class="ability"><i class="ability-icon flame">♨</i><div><b>EMBER VEIL</b><small>SCORCHING COUNTER</small></div><kbd>U</kbd></div><div class="ability"><i class="ability-icon wave">〰</i><div><b>PHOTON BURST</b><small>RANGED ENERGY WAVE</small></div><kbd>U</kbd></div><div class="ability ultimate"><i class="ability-icon fist">✊</i><div><b>IRON FIST</b><small>ULTIMATE FINISHER · FULL CHARGE</small></div><kbd>U</kbd></div></div></div>
+    </section>
+    <footer class="site-footer"><span>MIMSAD: LEGENDARY WARRIOR</span><span>AN ORIGINAL ARCADE EXPERIENCE <b>✦</b> MADE TO PLAY</span></footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
