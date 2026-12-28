@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#071412">
+  <meta name="description" content="MIMSAD: Legendary Warrior — a fast, original arcade street-fighting adventure.">
+  <title>MIMSAD: Legendary Warrior</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mimsad Legendary Warrior home"><span class="brand-mark">M</span><span>MIMSAD <i>LEGENDARY WARRIOR</i></span></a>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-button" aria-label="Toggle sound"><span id="soundIcon">♪</span><span id="soundLabel">SOUND ON</span></button>
+        <label class="volume-control" title="Sound volume"><span>VOL</span><input id="volume" type="range" min="0" max="100" value="48" aria-label="Volume"></label>
+        <button id="helpButton" class="icon-button help-button" aria-label="Show controls">? <span>CONTROLS</span></button>
+      </div>
+    </header>
+    <section class="game-frame" aria-label="Arcade fighting game">
+      <canvas id="game" aria-label="Mimsad fighting game canvas"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="hud" id="hud" hidden>
+        <div class="fighter-card hero-card">
+          <div class="fighter-line"><span class="portrait hero-portrait">M</span><div class="fighter-info"><div class="fighter-name">MIMSAD <small>THE EMERALD FIST</small></div><div class="bar health"><span id="healthFill"></span></div><div class="bar energy"><span id="energyFill"></span></div></div></div>
+        </div>
+        <div class="stage-readout"><span id="stageName">DHAKA AFTER DARK</span><b id="stageNumber">STAGE 01</b></div>
+        <div class="score-readout"><small>SCORE</small><b id="score">000000</b><span id="comboReadout"></span></div>
+        <div class="boss-hud" id="bossHud" hidden><div class="boss-label"><span id="bossName">THE ENFORCER</span><b>BOSS</b></div><div class="bar boss-bar"><span id="bossFill"></span></div></div>
+        <div class="power-callout" id="powerCallout"></div>
+      </div>
+      <div class="overlay title-overlay" id="titleOverlay">
+        <div class="title-copy"><div class="eyebrow"><span></span> A STREET FIGHTING LEGEND BEGINS</div><h1>MIMSAD<span>:</span><br><em>LEGENDARY</em><br>WARRIOR</h1><p>Dhaka is under siege. One warrior stands between the city<br class="desktop-only"> and the chaos. Make every hit count.</p>
+          <div class="title-buttons"><button id="startButton" class="primary-button">ENTER THE FIGHT <span>↗</span></button><button id="titleControls" class="text-button">HOW TO PLAY</button></div>
+          <div class="feature-row"><span>✦ 3 STAGES</span><span>✦ BOSS BATTLES</span><span>✦ AWAKEN YOUR POWER</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-sigil">M</div><div class="hero-silhouette"><div class="hero-head"><i></i></div><div class="hero-torso"><b>M</b></div><div class="hero-arm arm-a"></div><div class="hero-arm arm-b"></div><div class="hero-leg leg-a"></div><div class="hero-leg leg-b"></div><div class="hero-cape"></div></div><div class="hero-label">MIMSAD <small>THE LAST LIGHT OF DHAKA</small></div></div>
+        <div class="title-footer"><span>ORIGINAL ARCADE ACTION</span><span>© MIMSAD LEGENDARY WARRIOR</span></div>
+      </div>
+      <div class="overlay pause-overlay" id="pauseOverlay" hidden><div class="dialog-card"><div class="eyebrow">TAKE A BREATH</div><h2>PAUSED</h2><p>The streets can wait.</p><button id="resumeButton" class="primary-button">BACK TO THE FIGHT <span>↗</span></button><button id="pauseControls" class="text-button">VIEW CONTROLS</button></div></div>
+      <div class="overlay end-overlay" id="endOverlay" hidden><div class="dialog-card"><div class="eyebrow" id="endEyebrow">THE CITY REMEMBERS</div><h2 id="endTitle">LEGENDARY!</h2><p id="endMessage">Dhaka is safe—for now.</p><div class="final-score">FINAL SCORE <b id="finalScore">000000</b></div><button id="restartButton" class="primary-button">FIGHT AGAIN <span>↗</span></button></div></div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="mobile-controls" id="mobileControls" hidden>
+        <div class="dpad" aria-label="Movement controls"><button data-dir="up" aria-label="Move up">▲</button><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+        <div class="mobile-actions"><button data-action="block" class="action-block">GUARD</button><button data-action="jump" class="action-jump">JUMP</button><button data-action="punch" class="action-punch">PUNCH</button><button data-action="kick" class="action-kick">KICK</button><button data-action="special" class="action-special">POWER</button></div>
+      </div>
+    </section>
+    <footer class="bottom-bar"><span><b>MOVE</b> WASD / ARROWS <i>·</i> <b>PUNCH</b> J <i>·</i> <b>KICK</b> K <i>·</i> <b>JUMP</b> SPACE <i>·</i> <b>GUARD</b> SHIFT <i>·</i> <b>POWER</b> L</span><button id="pauseButton">Ⅱ <span>PAUSE</span></button></footer>
+  </main>
+  <div class="modal-backdrop" id="controlsModal" hidden><section class="controls-card" role="dialog" aria-modal="true" aria-labelledby="controlsTitle"><button class="close-modal" id="closeControls" aria-label="Close">×</button><div class="eyebrow">MASTER YOUR MOVES</div><h2 id="controlsTitle">CONTROLS</h2><div class="control-grid"><div><kbd>← →</kbd><span>Move across the street</span></div><div><kbd>↑ ↓</kbd><span>Change your lane</span></div><div><kbd>J</kbd><span>Punch — quick, chainable hits</span></div><div><kbd>K</kbd><span>Kick — heavy knockback</span></div><div><kbd>SPACE</kbd><span>Jump — dodge and strike</span></div><div><kbd>SHIFT</kbd><span>Guard — reduce incoming damage</span></div><div><kbd>L</kbd><span>Power — spend energy on a special</span></div><div><kbd>Q</kbd><span>Awaken — transform when charged</span></div></div><p class="power-note"><b>BUILD YOUR LEGEND</b> Land hits to fill energy. Power fires an elemental blast; a full meter unlocks an awakening and devastating ultimate. Each stage ends with a boss.</p><button id="gotItButton" class="primary-button">GOT IT <span>↗</span></button></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
